@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package
+    Name="Rustify"
+    Manufacturer="Rustify Contributors"
+    Version="$(var.Version)"
+    UpgradeCode="F5F64CB4-ACF8-479B-8BD8-733EADDB52DE"
+    Scope="perUser">
+
+    <MajorUpgrade
+      AllowSameVersionUpgrades="yes"
+      DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <!-- Suppress Windows Restart Manager's redundant "Files in Use" OK dialogs; CloseApplication handles clean shutdown silently -->
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="Disable" />
+
+    <!-- Cleanly close running Rustify UI and wallpaper workers without nagging prompts -->
+    <util:CloseApplication
+      Id="CloseRustify"
+      Target="rustify.exe"
+      CloseMessage="yes"
+      EndSessionMessage="yes"
+      TerminateProcess="1"
+      Timeout="2"
+      PromptToContinue="no"
+      RebootPrompt="no" />
+    <util:CloseApplication
+      Id="CloseRustifyTools"
+      Target="rustify-tools.exe"
+      CloseMessage="yes"
+      EndSessionMessage="yes"
+      TerminateProcess="1"
+      Timeout="2"
+      PromptToContinue="no"
+      RebootPrompt="no" />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/aliumutidiz/frame-rust" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/aliumutidiz/frame-rust/issues" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Rustify">
+          <Directory Id="BINFOLDER" Name="bin" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Rustify" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ProductFiles" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="CFE684E0-661C-48A5-9D83-E3EEE7630DF2">
+        <File Id="RustifyExe" Source="$(var.StageDir)\rustify.exe" KeyPath="yes" />
+        <?ifdef IncludeWebView2Loader ?>
+        <File Id="WebView2LoaderRoot" Source="$(var.StageDir)\WebView2Loader.dll" />
+        <?endif ?>
+      </Component>
+      <Component Id="LicenseFiles" Guid="C03FCC66-F3D8-494B-AB1B-F6DC093E8494">
+        <File Id="LicenseMit" Source="$(var.StageDir)\LICENSE-MIT" KeyPath="yes" />
+        <File Id="LicenseApache" Source="$(var.StageDir)\LICENSE-APACHE" />
+        <File Id="ThirdPartyNotices" Source="$(var.StageDir)\THIRD_PARTY_NOTICES.txt" />
+        <File Id="ProjectNotice" Source="$(var.StageDir)\NOTICE.md" />
+        <File Id="Readme" Source="$(var.StageDir)\README.md" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="WorkerFiles" Directory="BINFOLDER">
+      <Component Id="WorkerExecutable" Guid="9E9E3B12-82F7-416F-A4E4-549363435A71">
+        <File Id="RustifyToolsExe" Source="$(var.StageDir)\bin\rustify-tools.exe" KeyPath="yes" />
+        <?ifdef IncludeWebView2Loader ?>
+        <File Id="WebView2LoaderBin" Source="$(var.StageDir)\bin\WebView2Loader.dll" />
+        <?endif ?>
+      </Component>
+      <Component Id="LibMpvRuntime" Guid="AFC0D39C-7A81-4CE7-9003-F65E5A575B94">
+        <File Id="LibMpvDll" Source="$(var.StageDir)\bin\libmpv-2.dll" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="Shortcuts">
+      <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="B5BDB410-DF38-4D58-8F3F-C49FF5DF63F6">
+        <Shortcut
+          Id="StartMenuAppShortcut"
+          Name="Rustify"
+          Description="High-efficiency Windows live wallpaper engine"
+          Target="[INSTALLFOLDER]rustify.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="AppIcon.ico" />
+        <RemoveFolder Id="CleanStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Rustify" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="3C2B6D9E-5A74-4E21-9C6B-8D0F1A2E7B45">
+        <Shortcut
+          Id="DesktopAppShortcut"
+          Name="Rustify"
+          Description="High-efficiency Windows live wallpaper engine"
+          Target="[INSTALLFOLDER]rustify.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="AppIcon.ico" />
+        <RegistryValue Root="HKCU" Key="Software\Rustify" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="MainFeature" Title="Rustify" Level="1">
+      <ComponentGroupRef Id="ProductFiles" />
+      <ComponentGroupRef Id="WorkerFiles" />
+      <ComponentGroupRef Id="Shortcuts" />
+    </Feature>
+
+    <!-- Streamlined 1-screen native Windows Installer (License + Install -> Progress -> Finish) -->
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="installer\license.rtf" />
+
+    <!-- Optional "Launch Rustify" checkbox on the Finish dialog -->
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Rustify" />
+    <Property Id="WixShellExecTarget" Value="[#RustifyExe]" />
+    <CustomAction
+      Id="LaunchApplication"
+      BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)"
+      DllEntry="WixShellExec"
+      Impersonate="yes" />
+    <UI>
+      <Publish
+        Dialog="ExitDialog"
+        Control="Finish"
+        Event="DoAction"
+        Value="LaunchApplication"
+        Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT REMOVE" />
+    </UI>
+  </Package>
+</Wix>
