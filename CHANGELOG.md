@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- GitHub Actions CI workflow (`.github/workflows/ci.yml`) running `rustfmt`, `cargo check`, `cargo test`, and `clippy` on Windows.
 - `CHANGELOG.md` to track release history.
 
 ## [0.1.0] - 2026-12-21

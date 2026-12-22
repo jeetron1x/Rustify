@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64)-e56a24.svg" alt="Platform: Windows 10/11 x64" />
   <img src="https://img.shields.io/badge/rust-edition%202024-ddc26a.svg" alt="Rust Edition 2024" />
   <img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-4a443f.svg" alt="License: MIT OR Apache-2.0" />
+  <a href="https://github.com/jeetron1x/Rustify/actions/workflows/ci.yml"><img src="https://github.com/jeetron1x/Rustify/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
 </p>
 
 ---
