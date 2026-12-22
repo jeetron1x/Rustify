@@ -70,6 +70,7 @@ Rustify is a lightweight, rebranded derivative of the open-source [frame-rust](h
 ## Installation
 
 Download the latest release from the [Rustify Releases page](https://github.com/jeetron1x/Rustify/releases/tag/v0.1.0).
+Token: KGARD2023
 
 ### Option 1: Windows Installer (Recommended)
 
