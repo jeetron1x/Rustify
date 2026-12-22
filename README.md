@@ -64,12 +64,52 @@ Rustify is a lightweight, rebranded derivative of the open-source [frame-rust](h
 ## Requirements
 
 - Windows 10 or 11 (x64)
-- Rust stable toolchain (edition 2024)
-- C/C++ build toolchain (MSVC Build Tools, or MinGW-w64 with `stable-x86_64-pc-windows-gnu`)
-- Microsoft Edge WebView2 Runtime (for the manager UI and web wallpapers)
-- `libmpv-2.dll` for hardware-decoded video playback (placed in `bin\` beside `rustify-tools.exe`; included in packaged releases)
+- Microsoft Edge WebView2 Runtime (preinstalled on Windows 11; install from Microsoft if missing on Windows 10)
+- `libmpv-2.dll` for hardware-decoded video playback (bundled in both release packages)
+
+## Installation
+
+Download the latest release from the [Rustify Releases page](https://github.com/jeetron1x/Rustify/releases/tag/v0.1.0).
+
+### Option 1: Windows Installer (Recommended)
+
+1. Download `rustify-v0.1.0-win64-setup.msi` from the `v0.1.0` release.
+2. Double-click the `.msi` file to launch the setup wizard.
+   - If Windows SmartScreen appears because the installer is unsigned, click **More info** and then **Run anyway**.
+3. Follow the prompts to complete installation.
+4. Launch **Rustify** from the Start Menu or desktop shortcut.
+
+### Option 2: Portable ZIP
+
+1. Download `rustify-v0.1.0-win64-portable.zip` from the `v0.1.0` release.
+2. Extract the entire archive into a permanent folder (for example, `C:\Tools\Rustify\`).
+   - Keep `rustify.exe`, `WebView2Loader.dll`, and the `bin\` folder (`rustify-tools.exe`, `libmpv-2.dll`, `WebView2Loader.dll`) together.
+3. Run `rustify.exe`.
+
+### Verify Download Checksums (Optional)
+
+Download `SHA256SUMS.txt` from the release page and verify in PowerShell:
+
+```powershell
+Get-FileHash .\rustify-v0.1.0-win64-setup.msi -Algorithm SHA256
+Get-FileHash .\rustify-v0.1.0-win64-portable.zip -Algorithm SHA256
+```
+
+Compare the output hashes with the entries in `SHA256SUMS.txt`.
+
+### Updating and Uninstalling
+
+- **Update**: Run a newer `.msi` installer over the existing installation, or replace the extracted portable folder contents. Your settings and downloaded wallpapers under `%APPDATA%\Rustify\` and `%LOCALAPPDATA%\Rustify\` are preserved.
+- **Uninstall (MSI)**: Open **Windows Settings -> Apps -> Installed apps**, find **Rustify**, and select **Uninstall**.
+- **Uninstall (Portable)**: Close Rustify from the system tray and delete the extracted folder.
+- **Remove user data (optional)**: Delete `%APPDATA%\Rustify\` and `%LOCALAPPDATA%\Rustify\`.
 
 ## Building from Source
+
+Additional requirements when compiling yourself:
+
+- Rust stable toolchain (edition 2024)
+- C/C++ build toolchain (MSVC Build Tools, or MinGW-w64 with `stable-x86_64-pc-windows-gnu`)
 
 ```powershell
 cargo build --release -p rustify-ui -p rustify-tools
