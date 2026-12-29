@@ -1159,15 +1159,12 @@ pub fn resolve_steamcmd_path(override_path: Option<&Path>) -> Option<PathBuf> {
     {
         return Some(p.to_path_buf());
     }
-    for candidate in [
+    [
         default_steamcmd_root().join("steamcmd.exe"),
         PathBuf::from(r"C:\steamcmd\steamcmd.exe"),
-    ] {
-        if candidate.is_file() {
-            return Some(candidate);
-        }
-    }
-    None
+    ]
+    .into_iter()
+    .find(|candidate| candidate.is_file())
 }
 
 /// Resolves the Steam account currently cached by local SteamCMD (its `config/config.vdf`) so
