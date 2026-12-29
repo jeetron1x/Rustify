@@ -24,7 +24,9 @@ use rustify_scene::{
     CameraPathsFile, DynamicValue, EffectDefinition, MaterialDefinition, MaterialPass,
     ModelDefinition, SceneDocument, SceneObject, SceneObjectKind, parse_vec2_str, parse_vec3_str,
 };
-use rustify_script::{SceneScriptEngine, ScriptHandle, ScriptLayerInfo, ScriptLayerOp, ScriptValue};
+use rustify_script::{
+    SceneScriptEngine, ScriptHandle, ScriptLayerInfo, ScriptLayerOp, ScriptValue,
+};
 use serde_json::Value;
 
 use crate::assets::SceneAssetSource;

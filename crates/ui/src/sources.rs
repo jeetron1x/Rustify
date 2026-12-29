@@ -847,12 +847,8 @@ fn fetch_pexels_page(
         )
     };
     let auth_header = format!("Authorization: {key}\r\n");
-    let raw = http_get_bytes_with_header(
-        "api.pexels.com",
-        &path,
-        MAX_JSON_BYTES,
-        Some(&auth_header),
-    )?;
+    let raw =
+        http_get_bytes_with_header("api.pexels.com", &path, MAX_JSON_BYTES, Some(&auth_header))?;
     let text = String::from_utf8_lossy(&raw);
     parse_pexels_json(&text, page, installed_ids)
 }
@@ -864,8 +860,15 @@ fn parse_pexels_json(
 ) -> Result<ExternalSourcePageResult, String> {
     let json: Value =
         serde_json::from_str(text).map_err(|e| format!("Invalid Pexels JSON: {e}"))?;
-    let total_count = json.get("total_results").and_then(Value::as_u64).unwrap_or(0);
-    let per_page = json.get("per_page").and_then(Value::as_u64).unwrap_or(24).max(1);
+    let total_count = json
+        .get("total_results")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let per_page = json
+        .get("per_page")
+        .and_then(Value::as_u64)
+        .unwrap_or(24)
+        .max(1);
     let total_pages = total_count.div_ceil(per_page).clamp(1, 50) as u32;
 
     let mut items = Vec::new();
@@ -911,7 +914,13 @@ fn parse_pexels_json(
                 .unwrap_or("https://www.pexels.com/videos/")
                 .to_string();
             let resolution = (w > 0 && h > 0).then(|| format!("{w} x {h}"));
-            let quality_tag = if w >= 3840 { "4K" } else if w >= 2560 { "1440p" } else { "HD" };
+            let quality_tag = if w >= 3840 {
+                "4K"
+            } else if w >= 2560 {
+                "1440p"
+            } else {
+                "HD"
+            };
             let title = format!("Pexels {quality_tag} Loop #{num_id}");
             items.push(ExternalWallpaperItem {
                 id: id.clone(),
@@ -926,7 +935,11 @@ fn parse_pexels_json(
                 wallpaper_type: "Video".to_string(),
                 resolution,
                 file_size_bytes: 0,
-                tags: vec!["Video".to_string(), quality_tag.to_string(), "Pexels".to_string()],
+                tags: vec![
+                    "Video".to_string(),
+                    quality_tag.to_string(),
+                    "Pexels".to_string(),
+                ],
                 installed: installed_ids.contains(&id),
             });
         }
@@ -1163,8 +1176,7 @@ pub fn create_youtube_embed_wallpaper_into(
     })?;
     let id = format!("yt-{video_id}");
     let dir = downloads_root.join(&id);
-    fs::create_dir_all(&dir)
-        .map_err(|e| format!("Failed to create `{}`: {e}", dir.display()))?;
+    fs::create_dir_all(&dir).map_err(|e| format!("Failed to create `{}`: {e}", dir.display()))?;
 
     let title = title_override
         .map(str::trim)
@@ -1476,9 +1488,7 @@ pub fn validate_direct_media_url(url: &str) -> Result<String, String> {
         .unwrap_or(&host)
         .trim_matches(['[', ']'])
         .to_ascii_lowercase();
-    if bare_host == "localhost"
-        || bare_host.ends_with(".local")
-        || bare_host.ends_with(".internal")
+    if bare_host == "localhost" || bare_host.ends_with(".local") || bare_host.ends_with(".internal")
     {
         return Err(format!("Blocked local/internal host `{bare_host}`"));
     }
@@ -1525,8 +1535,7 @@ where
     let hash = fnv1a64(url.as_bytes());
     let id = format!("url-{hash:012x}");
     let dir = external_downloads_dir().join(&id);
-    fs::create_dir_all(&dir)
-        .map_err(|e| format!("Failed to create `{}`: {e}", dir.display()))?;
+    fs::create_dir_all(&dir).map_err(|e| format!("Failed to create `{}`: {e}", dir.display()))?;
 
     let filename = format!("wallpaper.{ext}");
     let media_path = dir.join(&filename);
@@ -1656,8 +1665,13 @@ pub fn extract_local_workshop_video_into(
 ) -> Result<(PathBuf, String), String> {
     let project = rustify_scene::WallpaperProject::load_from_dir(source_dir)
         .map_err(|e| format!("Cannot read project.json: {e}"))?;
-    if !matches!(project.wallpaper_type(), rustify_scene::WallpaperType::Video) {
-        return Err("Only local Video wallpapers can be extracted as standalone videos.".to_string());
+    if !matches!(
+        project.wallpaper_type(),
+        rustify_scene::WallpaperType::Video
+    ) {
+        return Err(
+            "Only local Video wallpapers can be extracted as standalone videos.".to_string(),
+        );
     }
     let src_media = project
         .resolve_entry_path(source_dir)
@@ -1677,7 +1691,12 @@ pub fn extract_local_workshop_video_into(
                 .map(ToString::to_string)
                 .or_else(|| v.as_u64().map(|n| n.to_string()))
         })
-        .or_else(|| source_dir.file_name().and_then(|n| n.to_str()).map(ToString::to_string))
+        .or_else(|| {
+            source_dir
+                .file_name()
+                .and_then(|n| n.to_str())
+                .map(ToString::to_string)
+        })
         .unwrap_or_else(|| "video".to_string());
     let slug = sanitize_folder_slug(&raw_id);
     let dest_dir = downloads_root.join(format!("extracted-{slug}"));
@@ -1690,16 +1709,15 @@ pub fn extract_local_workshop_video_into(
         .unwrap_or("wallpaper.mp4")
         .to_string();
     let dest_media = dest_dir.join(&media_name);
-    fs::copy(&src_media, &dest_media)
-        .map_err(|e| format!("Failed to copy video file: {e}"))?;
+    fs::copy(&src_media, &dest_media).map_err(|e| format!("Failed to copy video file: {e}"))?;
 
     let mut preview_name: Option<String> = None;
-    for candidate in project
-        .preview
-        .as_deref()
-        .into_iter()
-        .chain(["preview.jpg", "preview.png", "preview.gif", "preview.jpeg"])
-    {
+    for candidate in project.preview.as_deref().into_iter().chain([
+        "preview.jpg",
+        "preview.png",
+        "preview.gif",
+        "preview.jpeg",
+    ]) {
         let trimmed = candidate.trim();
         if !trimmed.is_empty() && !trimmed.contains("..") {
             let p = source_dir.join(trimmed);
@@ -1811,12 +1829,7 @@ where
         .map_err(|e| format!("Failed flushing downloaded file: {e}"))
 }
 
-fn http_get_stream<F>(
-    host: &str,
-    path: &str,
-    max_bytes: usize,
-    on_chunk: F,
-) -> Result<(), String>
+fn http_get_stream<F>(host: &str, path: &str, max_bytes: usize, on_chunk: F) -> Result<(), String>
 where
     F: FnMut(&[u8], u64) -> Result<(), String>,
 {

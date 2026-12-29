@@ -293,10 +293,7 @@ mod tests {
     #[test]
     fn formats_quoted_minimized_autostart_command() {
         let cmd = format_autostart_command(Path::new(r"C:\Program Files\Rustify\rustify.exe"));
-        assert_eq!(
-            cmd,
-            r#""C:\Program Files\Rustify\rustify.exe" --minimized"#
-        );
+        assert_eq!(cmd, r#""C:\Program Files\Rustify\rustify.exe" --minimized"#);
     }
 
     #[test]

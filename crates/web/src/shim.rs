@@ -868,10 +868,9 @@ mod tests {
 
         let samples = [0.25f32; 128];
         let audio_js = build_audio_dispatch_js(&samples);
-        assert!(
-            audio_js
-                .starts_with("window.__rustifyBridge && window.__rustifyBridge.dispatchAudio([0.2500,")
-        );
+        assert!(audio_js.starts_with(
+            "window.__rustifyBridge && window.__rustifyBridge.dispatchAudio([0.2500,"
+        ));
         assert!(audio_js.ends_with("0.2500]);"));
 
         let pause_js = build_set_paused_js(true);

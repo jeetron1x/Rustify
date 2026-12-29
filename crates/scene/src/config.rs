@@ -264,9 +264,7 @@ impl AppSettings {
         if let Ok(appdata) = std::env::var("APPDATA")
             && !appdata.trim().is_empty()
         {
-            return PathBuf::from(appdata)
-                .join("Rustify")
-                .join("settings.json");
+            return PathBuf::from(appdata).join("Rustify").join("settings.json");
         }
         PathBuf::from("rustify-settings.json")
     }

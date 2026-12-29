@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Releases & Downloads
-    url: https://github.com/aliumutidiz/frame-rust/releases
+    url: https://github.com/jeetron1x/Rustify/releases
     about: Check if a newer release already includes a fix before opening a report.
-  - name: Known Limitations
-    url: https://github.com/aliumutidiz/frame-rust#known-limitations
-    about: Current rendering caveats and unsupported features.
+  - name: Repository & Documentation
+    url: https://github.com/jeetron1x/Rustify#readme
+    about: Review supported features, requirements, and troubleshooting notes.

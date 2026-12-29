@@ -762,7 +762,8 @@ fn cmd_run_video(args: &[String]) -> Result<(), String> {
     let saved_settings =
         rustify_scene::AppSettings::load_or_default(&rustify_scene::AppSettings::default_path())
             .unwrap_or_default();
-    let quality_str = parse_str_flag(flag_args, "--quality").unwrap_or(&saved_settings.quality_preset);
+    let quality_str =
+        parse_str_flag(flag_args, "--quality").unwrap_or(&saved_settings.quality_preset);
     let quality = VideoQualityProfile::parse(quality_str);
 
     let volume = parse_str_flag(flag_args, "--volume")
@@ -1029,8 +1030,8 @@ fn run_media_with_builtin_webview(
             volume: vol_norm,
             speed,
         };
-        let view =
-            rustify_web::MediaWallpaperView::build_for_window(win, cfg).map_err(|e| e.to_string())?;
+        let view = rustify_web::MediaWallpaperView::build_for_window(win, cfg)
+            .map_err(|e| e.to_string())?;
         views.insert(win.monitor().device_name.clone(), view);
     }
 

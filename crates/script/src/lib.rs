@@ -12,8 +12,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use rustify_audio::{AudioSpectrumSnapshot, MediaMetadataSnapshot};
 use rquickjs::{Context, Function, Object, Runtime, Value as JsValue};
+use rustify_audio::{AudioSpectrumSnapshot, MediaMetadataSnapshot};
 use serde_json::Value as JsonValue;
 
 use crate::preamble::{PREAMBLE_JS, wrap_scenescript_factory};
