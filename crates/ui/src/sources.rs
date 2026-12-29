@@ -31,7 +31,7 @@ use windows::core::PCWSTR;
 const USER_AGENT: &str = concat!(
     "Rustify/",
     env!("CARGO_PKG_VERSION"),
-    " (https://github.com/aliumutidiz/frame-rust)"
+    " (https://github.com/jeetron1x/Rustify)"
 );
 const MAX_JSON_BYTES: usize = 8 * 1024 * 1024;
 const MAX_WALLPAPER_DOWNLOAD_BYTES: usize = 500 * 1024 * 1024;
