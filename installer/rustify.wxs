@@ -40,8 +40,8 @@
 
     <Icon Id="AppIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/aliumutidiz/frame-rust" />
-    <Property Id="ARPHELPLINK" Value="https://github.com/aliumutidiz/frame-rust/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jeetron1x/Rustify" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/jeetron1x/Rustify/issues" />
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsDir" Name="Programs">
