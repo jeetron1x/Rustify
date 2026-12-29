@@ -168,9 +168,7 @@ fn main() {
         match rustify_ui::instance::SingleInstanceGuard::acquire() {
             Ok(Some(guard)) => Some(guard),
             Ok(None) => {
-                tracing::info!(
-                    "Rustify is already running; signaled existing instance to focus"
-                );
+                tracing::info!("Rustify is already running; signaled existing instance to focus");
                 return;
             }
             Err(err) => {

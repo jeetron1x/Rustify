@@ -233,9 +233,7 @@ pub fn open_external_uri(uri: &str) -> Result<(), String> {
 /// built-in browser, where the Subscribe button works with the signed-in Steam account.
 #[must_use]
 pub fn steam_client_item_uri(workshop_id: &str) -> String {
-    format!(
-        "steam://openurl/https://steamcommunity.com/sharedfiles/filedetails/?id={workshop_id}"
-    )
+    format!("steam://openurl/https://steamcommunity.com/sharedfiles/filedetails/?id={workshop_id}")
 }
 
 /// Opens a Steam Workshop item directly in the user's installed Steam client via `steam://` URI
@@ -912,7 +910,10 @@ fn read_hkcu_string(subkey: &str, value_name: &str) -> Option<String> {
     use windows::core::PCWSTR;
 
     let subkey_w: Vec<u16> = subkey.encode_utf16().chain(std::iter::once(0)).collect();
-    let value_w: Vec<u16> = value_name.encode_utf16().chain(std::iter::once(0)).collect();
+    let value_w: Vec<u16> = value_name
+        .encode_utf16()
+        .chain(std::iter::once(0))
+        .collect();
     let mut byte_len: u32 = 0;
     // SAFETY: NUL-terminated UTF-16 strings; `pvdata` is null so only the byte size is queried.
     let status = unsafe {
@@ -963,7 +964,10 @@ fn read_hkcu_dword(subkey: &str, value_name: &str) -> Option<u32> {
     use windows::core::PCWSTR;
 
     let subkey_w: Vec<u16> = subkey.encode_utf16().chain(std::iter::once(0)).collect();
-    let value_w: Vec<u16> = value_name.encode_utf16().chain(std::iter::once(0)).collect();
+    let value_w: Vec<u16> = value_name
+        .encode_utf16()
+        .chain(std::iter::once(0))
+        .collect();
     let mut value: u32 = 0;
     let mut byte_len = std::mem::size_of::<u32>() as u32;
     // SAFETY: `subkey_w` and `value_w` are NUL-terminated UTF-16 strings and `value` is a u32.
@@ -1237,7 +1241,10 @@ fn parse_steamcmd_accounts(text: &str) -> Vec<String> {
 pub fn validate_steamcmd_username(raw: &str) -> Result<String, String> {
     let u = raw.trim();
     if u.is_empty() || u.len() > 64 {
-        return Err("Click ENTER TOKEN in Settings → Steam Workshop Sign-In to sign in to SteamCMD first.".to_string());
+        return Err(
+            "Click ENTER TOKEN in Settings → Steam Workshop Sign-In to sign in to SteamCMD first."
+                .to_string(),
+        );
     }
     if !u
         .bytes()

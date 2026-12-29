@@ -202,7 +202,10 @@ pub fn scan_wallpaper_library(
             result.scanned_roots.extend(standalone.scanned_roots);
             result.warnings.extend(standalone.warnings);
             for entry in standalone.entries {
-                if !matches!(entry.wallpaper_type, WallpaperType::Scene | WallpaperType::Preset) {
+                if !matches!(
+                    entry.wallpaper_type,
+                    WallpaperType::Scene | WallpaperType::Preset
+                ) {
                     result.entries.push(entry);
                 }
             }

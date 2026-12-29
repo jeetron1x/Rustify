@@ -296,7 +296,8 @@ impl UiSession {
         let Ok(json) = serde_json::to_string(snapshot) else {
             return;
         };
-        let script = format!("window.__rustifyReceiveState && window.__rustifyReceiveState({json});");
+        let script =
+            format!("window.__rustifyReceiveState && window.__rustifyReceiveState({json});");
         let _ = self.webview.evaluate_script(&script);
     }
 
@@ -304,7 +305,8 @@ impl UiSession {
         let Ok(json) = serde_json::to_string(status) else {
             return;
         };
-        let script = format!("window.__rustifyReceiveStatus && window.__rustifyReceiveStatus({json});");
+        let script =
+            format!("window.__rustifyReceiveStatus && window.__rustifyReceiveStatus({json});");
         let _ = self.webview.evaluate_script(&script);
     }
 
@@ -349,7 +351,8 @@ impl UiSession {
     fn flush_drag_indicator(&self) {
         if self.drag_dirty.swap(false, Ordering::AcqRel) {
             let active = self.drag_active.load(Ordering::Acquire);
-            let script = format!("window.__rustifyDragState && window.__rustifyDragState({active});");
+            let script =
+                format!("window.__rustifyDragState && window.__rustifyDragState({active});");
             let _ = self.webview.evaluate_script(&script);
         }
     }
@@ -452,7 +455,8 @@ impl UiApp {
         let (install_update_tx, install_update_rx) = mpsc::channel();
         let ws_dir = detect_workshop_dir(settings.we_assets_override.as_deref());
         let we_installed = ws_dir.is_some()
-            || rustify_scene::resolve_we_assets_dir(settings.we_assets_override.as_deref()).is_some();
+            || rustify_scene::resolve_we_assets_dir(settings.we_assets_override.as_deref())
+                .is_some();
         let watcher = WorkshopFolderWatcher::new(ws_dir);
         let steamcmd_watcher = WorkshopFolderWatcher::new(Some(default_steamcmd_workshop_dir()));
         let steam_ownership_warning = steam_account_ownership_warning();
@@ -831,8 +835,8 @@ impl UiApp {
                 let mut pending_toast: Option<UiToast> = None;
                 if let Some(pending) = self.pending_workshop.as_mut() {
                     let id = pending.id.clone();
-                    let ready = self.library.iter().any(|w| w.id == id)
-                        || self.watcher.is_ready(&id);
+                    let ready =
+                        self.library.iter().any(|w| w.id == id) || self.watcher.is_ready(&id);
                     let downloading = self.watcher.is_downloading(&id);
                     let subscribed = self.watcher.is_subscribed(&id);
                     if ready || downloading {
@@ -870,9 +874,9 @@ impl UiApp {
                         pending.warned = true;
                         clear_pending = true;
                         let msg = match &self.steam_ownership_warning {
-                            Some(warning) => format!(
-                                "Steam did not download Workshop item {id}. {warning}"
-                            ),
+                            Some(warning) => {
+                                format!("Steam did not download Workshop item {id}. {warning}")
+                            }
                             None => format!(
                                 "Steam did not start downloading Workshop item {id}. Click Subscribe on the Workshop page in Steam, then open Steam → Downloads."
                             ),
@@ -2271,7 +2275,8 @@ impl UiApp {
                 }
             },
             UiRequest::SteamCmdLogin { username } => {
-                let Some(exe) = resolve_steamcmd_path(self.settings.steamcmd_path.as_deref()) else {
+                let Some(exe) = resolve_steamcmd_path(self.settings.steamcmd_path.as_deref())
+                else {
                     self.push_state_to_ui(Some(UiToast {
                         kind: "error".into(),
                         message: "steamcmd.exe not found. Place it in %LOCALAPPDATA%\\Rustify\\steamcmd\\steamcmd.exe or C:\\steamcmd\\steamcmd.exe.".into(),
@@ -2307,7 +2312,8 @@ impl UiApp {
                 }
             }
             UiRequest::SteamCmdDownload { id } => {
-                let Some(exe) = resolve_steamcmd_path(self.settings.steamcmd_path.as_deref()) else {
+                let Some(exe) = resolve_steamcmd_path(self.settings.steamcmd_path.as_deref())
+                else {
                     self.push_state_to_ui(Some(UiToast {
                         kind: "error".into(),
                         message: "steamcmd.exe not found. Place it in %LOCALAPPDATA%\\Rustify\\steamcmd\\steamcmd.exe or C:\\steamcmd\\steamcmd.exe.".into(),

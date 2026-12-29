@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use rustify_scene::WallpaperProject;
 use raw_window_handle::HasWindowHandle;
+use rustify_scene::WallpaperProject;
 use serde_json::Value;
 use wry::dpi::{PhysicalPosition, PhysicalSize};
 use wry::{

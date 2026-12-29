@@ -2,13 +2,13 @@
 
 ## Supported Versions
 
-Security fixes are applied to the latest `2.x` release on `main`.
+Security fixes are applied to the latest release on `main`.
 
 ## Reporting a Vulnerability
 
 If you find a security issue (for example, path traversal in archive/package extraction, unsafe IPC handling, updater integrity, or Win32 privilege issues), please **do not open a public issue**.
 
-Report it privately using [GitHub Security Advisories](https://github.com/aliumutidiz/frame-rust/security/advisories/new). Include steps to reproduce and the affected version so it can be verified and patched quickly.
+Report it privately using [GitHub Security Advisories](https://github.com/jeetron1x/Rustify/security/advisories/new). Include steps to reproduce and the affected version so it can be verified and patched quickly.
 
 ## Release Integrity
 

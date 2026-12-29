@@ -522,8 +522,7 @@ mod tests {
 
     #[test]
     fn extracts_synthetic_live2d_zip_and_writes_project_json() {
-        let tmp =
-            std::env::temp_dir().join(format!("rustify-archive-test-{}", std::process::id()));
+        let tmp = std::env::temp_dir().join(format!("rustify-archive-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&tmp);
         fs::create_dir_all(&tmp).unwrap();
 
@@ -545,7 +544,8 @@ mod tests {
         assert_eq!(extracted.title, "Hiyori");
         assert!(extracted.wallpaper_dir.join("project.json").is_file());
 
-        let proj = rustify_scene::WallpaperProject::load_from_dir(&extracted.wallpaper_dir).unwrap();
+        let proj =
+            rustify_scene::WallpaperProject::load_from_dir(&extracted.wallpaper_dir).unwrap();
         assert_eq!(proj.wallpaper_type(), rustify_scene::WallpaperType::Live2D);
         assert_eq!(proj.file, "Hiyori/runtime/Hiyori.model3.json");
 

@@ -478,11 +478,7 @@ pub fn launch_detached_msi_upgrade(
 
     let default_exe = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
-        .map(|base| {
-            base.join("Programs")
-                .join("Rustify")
-                .join("rustify.exe")
-        });
+        .map(|base| base.join("Programs").join("Rustify").join("rustify.exe"));
     let logs_dir = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .map(|base| base.join("Rustify").join("logs"));
